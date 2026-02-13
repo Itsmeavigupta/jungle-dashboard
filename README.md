@@ -1,6 +1,13 @@
+
 # 📊 Google Sheets Sprint Tracker (Real-Time Collaboration)
 
 A **professional-grade** sprint roadmap tracker powered by **Google Sheets**. Your team collaborates in Google Sheets, tracker auto-syncs - **no login required!**
+
+---
+
+**Project Directory:** `jungle-dashboard`
+
+---
 
 [![Mobile Responsive](https://img.shields.io/badge/Mobile-First-✅-brightgreen)](https://)
 [![Real-Time](https://img.shields.io/badge/Real--Time-✅-blue)](https://)
@@ -34,6 +41,7 @@ A **professional-grade** sprint roadmap tracker powered by **Google Sheets**. Yo
    - `TASKS`
    - `MILESTONES`
 
+
 ### Step 2: Add Your Data
 
 Use the template structures below or import from the `templates/` directory:
@@ -45,10 +53,10 @@ cd templates/
 ```
 
 **Template files available:**
-- `templates/SPRINT_CONFIG.csv`
-- `templates/MEMBERS.csv`
-- `templates/TASKS.csv`
-- `templates/MILESTONES.csv`
+- `templates/SPRINT_CONFIG_template.csv`
+- `templates/MEMBERS_template.csv`
+- `templates/TASKS_template.csv`
+- `templates/MILESTONES_template.csv`
 
 See `templates/README.md` for detailed import instructions.
 
@@ -70,16 +78,18 @@ https://docs.google.com/spreadsheets/d/1AbC123XYZ_SHEET_ID_HERE/edit
 
 ### Step 5: Configure Tracker
 
-Edit `dataLoader.js` line 18:
+Open `dataLoader.js` and set the `sheetId` value (replace the placeholder with your Sheet ID):
 
 ```javascript
+// in dataLoader.js
 sheetId: 'PASTE_YOUR_SHEET_ID_HERE',
 ```
+
 
 ### Step 6: Open Tracker
 
 ```bash
-cd /home/moglix/Desktop/TaskTracker
+cd /home/moglix/Desktop/jungle-dashboard
 python3 -m http.server 8080
 ```
 
@@ -291,22 +301,24 @@ This will check for common data issues and provide specific fixes.
 
 ---
 
+
 ## 📂 Project Structure
 
 ```
-TaskTracker/
-├── index.html           (3.8KB) - Main HTML structure
-├── dataLoader.js        (24KB)  - Google Sheets integration & data parsing
-├── renderer.js          (17KB)  - UI rendering & filtering logic
-├── styles.css          (29KB)   - Modern responsive styles
-├── validate-data.js     (2.1KB) - Data validation script
-├── README.md           (6.1KB)  - This documentation
-└── templates/           (4KB)   - Google Sheets import templates
-    ├── README.md        - Template usage guide
-    ├── SPRINT_CONFIG.csv - Sprint configuration template
-    ├── MEMBERS.csv      - Team members template
-    ├── TASKS.csv        - Tasks template
-    └── MILESTONES.csv   - Milestones template
+jungle-dashboard/
+├── index.html           - Main HTML structure
+├── dataLoader.js        - Google Sheets integration & data parsing
+├── renderer.js          - UI rendering & filtering logic
+├── styles.css           - Modern responsive styles
+├── validate-data.js     - Data validation script
+├── constants.js         - Project constants
+├── README.md            - This documentation
+└── templates/           - Google Sheets import templates
+   ├── README.md        - Template usage guide
+   ├── SPRINT_CONFIG_template.csv - Sprint configuration template
+   ├── MEMBERS_template.csv      - Team members template
+   ├── TASKS_template.csv        - Tasks template
+   └── MILESTONES_template.csv   - Milestones template
 ```
 
 ### Key Files Explained
@@ -365,7 +377,7 @@ TaskTracker/
 ### 1. Team Workflow Optimization
 ```bash
 # Set up quick refresh alias
-alias sprint-refresh="cd ~/Desktop/TaskTracker && python3 -m http.server 8080"
+alias sprint-refresh="cd ~/Desktop/jungle-dashboard && python3 -m http.server 8080"
 # Then just run: sprint-refresh
 ```
 
@@ -417,26 +429,30 @@ alias sprint-refresh="cd ~/Desktop/TaskTracker && python3 -m http.server 8080"
 
 ## 🚀 Get Started Now
 
+1. Clone or download this project
+
 ```bash
-# 1. Clone or download this project
 cd ~/Desktop
-# Download TaskTracker folder here
-
-# 2. Set up your Google Sheet
-# - Create new sheet at sheets.google.com
-# - Import templates from templates/ directory
-# - Or copy data structures from this README
-
-# 3. Configure Sheet ID in dataLoader.js
-# Edit line 18: sheetId: 'YOUR_SHEET_ID_HERE'
-
-# 4. Start the tracker
-cd TaskTracker
-python3 -m http.server 8080
-
-# 5. Open in browser
-# Visit: http://localhost:8080
+# Download jungle-dashboard folder here
 ```
+
+2. Set up your Google Sheet
+   - Create new sheet at sheets.google.com
+   - Import templates from templates/ directory
+   - Or copy data structures from this README
+
+3. Configure Sheet ID in `dataLoader.js`
+   - Open `dataLoader.js` and set `sheetId` to your Google Sheet ID
+
+4. Start the tracker
+
+```bash
+cd jungle-dashboard
+python3 -m http.server 8080
+```
+
+5. Open in browser
+   - Visit: http://localhost:8080
 
 **That's it!** Your professional sprint tracker is ready! 🎉
 
